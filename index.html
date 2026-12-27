@@ -12,51 +12,87 @@
 <body>
     <h1> .ılılı.lılı. 𝚖𝚘𝚗 𝚖𝚙𝟹 𝚎𝚗 𝚕𝚒𝚐𝚗𝚎!! .ılılı.lılı. </h1>
 
+<!-- ================================================================
+     .device = coque entière du baladeur il est le conteneur
+     principal regroupant l'écran + boutons physiques.
+     ================================================================ -->
+
     <div class="device" id="device"></div>
         <div class="speaker"><span></span></div>
+
+ <!-- .screen = écran LCD & tout ce qui est interactif est affiché DEDANS,
+       comme un vrai écran. -->
+
         <div class="screen" id="screenBg">
+
+ <!-- Les 3 onglets de navigation. 
+  role="tablist" indique aux lecteurs d'écran qu'il s'agit d'un système d'onglets (accessibilité).
+  data-pane="..." sert de repère pour le script.js : quand on clique sur un onglet, le script lit cette valeur pour savoir quel panneau (.pane) afficher.
+  aria-selected indique visuellement/techniquement quel onglet est actif ; "Bibliothèque" est actif par défaut au chargement. -->
+
             <div class="tabs" role="tablist">
-                <button aria-selected="true" data-pane="library"> Bibliothèque </button>
-                <button aria-selected="false" data-pane="player"> Lecture </button>
-                <button aria-selected="false" data-pane="custom"> Perso </button>
+                <button aria-selected="true" data-pane="library"> 𝙱𝚒𝚋𝚕𝚒𝚘𝚝𝚑𝚎̀𝚚𝚞𝚎 </button>
+                <button aria-selected="false" data-pane="player"> 𝙻𝚎𝚌𝚝𝚞𝚛𝚎 </button>
+                <button aria-selected="false" data-pane="custom"> 𝙿𝚎𝚛𝚜𝚘 </button>
             </div>
 
+ <!-- ============================================================
+         ONGLET 1 : BIBLIOTHÈQUE qui est visible par défaut (classe "active" posée dès le départ).
+      ============================================================ -->
+
             <section class="pane-active" id="pane-librabry">
-                <h2 class="src-title"> Mes sons </h2>
+                <h2 class="src-title"> 𝙼𝚎𝚜 𝚜𝚘𝚗𝚜 </h2>
                 <div class="row">
-                    <label class="file-lbl"> + Importer <input type="file" id="fileInput" accept="audio/*, video/*" multiple hidden></label>
+ <!-- Astuce : le <label> est habillé en bouton ("+ Importer"), il enveloppe
+             un vrai <input type="file"> cachée (hidden). Cliquer sur le
+             label revient donc à cliquer sur l'input fichier natif,
+             ce qui ouvre le sélecteur de fichiers du système.
+             accept="audio/*,video/*" ne propose que des fichiers son/vidéo.
+             multiple permet d'en choisir plusieurs d'un coup. -->
+                    <label class="file-lbl"> + 𝙸𝚖𝚙𝚘𝚛𝚝𝚎𝚛 <input type="file" id="fileInput" accept="audio/*, video/*" multiple hidden></label>
+                    <!-- Champ pour taper le nom d'un nouveau dossier/genre -->
                     <input type="text" id="newfolder" placeholder="nouveau genre">
-                    <button class="mini-btn" id="folderlist"><span class="chips" aria-pressed="true" data-folder="all"> Tout </span></div>
-                    <div class="track-list" id="trackList"><div class="empty"> Importe un premier son avec "+ Importer". </div></div>
+                    <button class="mini-btn" id="folderlist"><span class="chips" aria-pressed="true" data-folder="all"> 𝚃𝚘𝚞𝚝 </span></div>
+                    <div class="track-list" id="trackList"><div class="empty"> 𝙸𝚖𝚙𝚘𝚛𝚝𝚎 𝚞𝚗 𝚙𝚛𝚎𝚖𝚒𝚎𝚛 𝚜𝚘𝚗 𝚊𝚟𝚎𝚌 "+ 𝙸𝚖𝚙𝚘𝚛𝚝𝚎𝚛". </div></div>
             </section>
 
             <section class="pane" id="pane-player">
                 <div class="player-art" id="playerArt">🎧</div>
+
                 <div class="track-meta">
-                <div class="t" id="curName"> Aucun son chargé </div>
+                <div class="t" id="curName"> 𝙰𝚞𝚌𝚞𝚗 𝚜𝚘𝚗 𝚌𝚑𝚊𝚛𝚐𝚎́ </div>
                 <div class="g" id="curGenre">—</div>
                 </div>
-                
+
+            <!-- Barre de progression : le fond gris (.progress) représente la
+           durée totale, et la partie colorée (#progressFill) grandit
+           au fil de la lecture. Sa largeur est pilotée en JS (style.width),
+           pas en CSS, car elle change en continu pendant la lecture. -->                
             <div class="progress" id="progress"><div class="fill" id="progressFill" style="width:0%"></div></div>
+                <!-- Temps écoulé à gauche, durée totale à droite -->
                 <div class="time-row"><span id="curTime"> 0:00 </span><span id="curDur"> 0:00 </span></div>
                 <div class="speed-row">
-                    <button class="opt" data-speed="0.75"> 0.75x slow </button>
-                    <button class="opt" data-speed="1" aria-pressed="true"> 1x </button>
-                    <button class="opt" data-speed="1.25"> 1.25x </button>
-                    <button class="opt" data-speed="1.75"> 1.75x fast </button>
+                    <button class="opt" data-speed="0.75"> 0.𝟽𝟻𝚡 𝚜𝚕𝚘𝚠 </button>
+                    <button class="opt" data-speed="1" aria-pressed="true"> 𝟷𝚡 </button>
+                    <button class="opt" data-speed="1.25"> 𝟷.𝟸𝟻𝚡 </button>
+                    <button class="opt" data-speed="1.75"> 𝟷.𝟽𝟻𝚡 𝚏𝚊𝚜𝚝 </button>
                 </div>
-            <div class="bubble" id="mascotBubble"><span id="mascotFace"> 𓅓 </span><span id="mascotText"> Importe une musique pour commencer ! </span></div>
+
+             <!-- La bulle de la mascotte : l'emoji (mascotFace) et le texte
+           (mascotText) sont tous les deux mis à jour par le script,
+           selon ce que fait l'utilisateur (lecture, shuffle, etc.). -->  
+            <div class="bubble" id="mascotBubble"><span id="mascotFace"> 𓅓 </span><span id="mascotText"> 𓅓 𝙸𝚖𝚙𝚘𝚛𝚝𝚎 𝚞𝚗𝚎 𝚖𝚞𝚜𝚒𝚚𝚞𝚎 𝚙𝚘𝚞𝚛 𝚌𝚘𝚖𝚖𝚎𝚗𝚌𝚎𝚛 ! </span></div>
             </section>
 
         
             <section class="pane" id="pane-custom">
-                <h2 class="src-title"> Couleur de l'appareil </h2>
+                <h2 class="src-title"> 𝙲𝚘𝚞𝚕𝚎𝚞𝚛 𝚍𝚎 𝚕'𝚊𝚙𝚙𝚊𝚛𝚎𝚒𝚕 </h2>
                 <div class="swatches" id="swatches"></div>
-                <label class="small">Fond d'écran</label>
+                <label class="small"> 𝙵𝚘𝚗𝚍 𝚍'𝚎́𝚌𝚛𝚊𝚗 </label>
                 <div class="opt-row" id="wallpapers"></div>
-                <label class="small">Autocollants</label>
+                <label class="small"> 𝙰𝚞𝚝𝚘𝚌𝚘𝚕𝚕𝚊𝚗𝚝𝚜 </label>
                 <div class="opt-row" id="stickerOpts"></div>
-                <label class="small">Mascotte guide</label>
+                <label class="small"> 𝙼𝚊𝚜𝚌𝚘𝚝𝚝𝚎 𝚐𝚞𝚒𝚍𝚎 </label>
                 <div class="opt-row" id="mascotOpts"></div>
             </section>
         </div>
@@ -70,12 +106,10 @@
         </div>
     </div>
 
+<!-- L'élément <audio> réel joue le son. Il est en dehors de .device car il n'a pas besoin d'être visible. -->
 <audio id="audioEl"></audio>
 
+<!-- Le script est chargé en tout dernier, juste avant la fermeture du <body> : à ce stade, tous les éléments HTML au-dessus existent déjà dans la page, donc document.getElementById(...) dans script.js peut les trouver. -->
 <script src="script.js"></script>
-</body>
-</html>
-
-
 </body>
 </html>
