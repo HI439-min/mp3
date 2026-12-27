@@ -2,25 +2,79 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> 𝄞˖ ݁♬⋆˚𝄞💿˚.⋆ mon mp3 en ligne!! </title>
+    <title> .ılılı.lılı. 𝚖𝚘𝚗 𝚖𝚙𝟹 𝚎𝚗 𝚕𝚒𝚐𝚗𝚎!! .ılılı.lılı. </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 
+
 <body>
-    <h1> 𝄞˖ ˚.⋆💿˖݁♬⋆ mon mp3 </h1>
+    <h1> .ılılı.lılı. 𝚖𝚘𝚗 𝚖𝚙𝟹 𝚎𝚗 𝚕𝚒𝚐𝚗𝚎!! .ılılı.lılı. </h1>
 
-    <section id="player">
+    <div class="device" id="device"></div>
+        <div class="speaker"><span></span></div>
+        <div class="screen" id="screenBg">
+            <div class="tabs" role="tablist">
+                <button aria-selected="true" data-pane="library"> Bibliothèque </button>
+                <button aria-selected="false" data-pane="player"> Lecture </button>
+                <button aria-selected="false" data-pane="custom"> Perso </button>
+            </div>
 
-    </section>
-    
-    <section id="library">
+            <section class="pane-active" id="pane-librabry">
+                <h2 class="src-title"> Mes sons </h2>
+                <div class="row">
+                    <label class="file-lbl"> + Importer <input type="file" id="fileInput" accept="audio/*, video/*" multiple hidden></label>
+                    <input type="text" id="newfolder" placeholder="nouveau genre">
+                    <button class="mini-btn" id="folderlist"><span class="chips" aria-pressed="true" data-folder="all"> Tout </span></div>
+                    <div class="track-list" id="trackList"><div class="empty"> Importe un premier son avec "+ Importer". </div></div>
+            </section>
+
+            <section class="pane" id="pane-player">
+                <div class="player-art" id="playerArt">🎧</div>
+                <div class="track-meta">
+                <div class="t" id="curName"> Aucun son chargé </div>
+                <div class="g" id="curGenre">—</div>
+                </div>
+                
+            <div class="progress" id="progress"><div class="fill" id="progressFill" style="width:0%"></div></div>
+                <div class="time-row"><span id="curTime"> 0:00 </span><span id="curDur"> 0:00 </span></div>
+                <div class="speed-row">
+                    <button class="opt" data-speed="0.75"> 0.75x slow </button>
+                    <button class="opt" data-speed="1" aria-pressed="true"> 1x </button>
+                    <button class="opt" data-speed="1.25"> 1.25x </button>
+                    <button class="opt" data-speed="1.75"> 1.75x fast </button>
+                </div>
+            <div class="bubble" id="mascotBubble"><span id="mascotFace"> 𓅓 </span><span id="mascotText"> Importe une musique pour commencer ! </span></div>
+            </section>
+
         
-    </section>
+            <section class="pane" id="pane-custom">
+                <h2 class="src-title"> Couleur de l'appareil </h2>
+                <div class="swatches" id="swatches"></div>
+                <label class="small">Fond d'écran</label>
+                <div class="opt-row" id="wallpapers"></div>
+                <label class="small">Autocollants</label>
+                <div class="opt-row" id="stickerOpts"></div>
+                <label class="small">Mascotte guide</label>
+                <div class="opt-row" id="mascotOpts"></div>
+            </section>
+        </div>
 
-    <section id="note">
-        
-    </section>
+         <div class="controls">
+            <button class="hw" id="btnShuffle" title="Aléatoire"> 🔀 </button>
+            <button class="hw" id="btnReplay" title="Rejouer"> ⟲ </button>
+            <button class="hw main" id="btnPlay" title="Lecture/Pause"> ▶ </button>
+            <button class="hw" id="btnNext" title="Suivant"> ⏭ </button>
+            <button class="hw" id="btnTheme" title="Clair/sombre"> ◐ </button>
+        </div>
+    </div>
+
+<audio id="audioEl"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
 
 
 </body>
